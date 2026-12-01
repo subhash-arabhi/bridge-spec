@@ -1,6 +1,6 @@
 # ARCHITECTURE.md: the one-file context for a fresh agent
 
-Every repo the bridge works in keeps one file at the root, `ARCHITECTURE.md`; if a differently cased `Architecture.md` already exists, use that. A new agent should be able to read it first and know where everything is without crawling the code. It is maintained by the `bridge-cartographer` subagent (small model), never written at length by the main session.
+Every repo the bridge works in keeps one file at the root, `ARCHITECTURE.md`; if a differently cased `Architecture.md` already exists, use that. A new agent should be able to read it first and know where everything is without crawling the code. The session doing the work (the controller) writes and updates it itself, with no separate agent: it already knows what changed.
 
 ## Required sections (keep the whole file ≤ ~400 lines)
 1. **Purpose**: 2–4 sentences on what the system does and for whom.
@@ -19,11 +19,14 @@ Every repo the bridge works in keeps one file at the root, `ARCHITECTURE.md`; if
 - Update in place. Keep sections the user wrote by hand, and change only the parts that are stale.
 
 ## When to create or update it
-- **Session start in a repo:** if the file exists, read it before exploring the code. If it is missing and the task is T1 or larger, dispatch the cartographer in `create` mode first; this also makes later recon cheaper.
-- **After any change that alters** the structure (new or moved dirs or entry points), commands, external services or resources, or env variable names: dispatch the cartographer in `update` mode, giving it the diff range.
-- **T2:** always run it at the Archive step, before the finish-branch step, and commit the result with the archive.
-- **T3:** run it after the design doc is approved, so Design and Specs point at `docs/designs/<epic>.md`, and again after each child change is archived.
+- **Session start in a repo:** if the file exists, read it before exploring the code. If it is missing and the task is T1 or larger, create it first; this also makes later recon cheaper.
+- **After any change that alters** the structure (new or moved dirs or entry points), commands, external services or resources, or env variable names: update it from the diff range.
+- **T2:** always update it at the Archive step, before the finish-branch step, and commit the result with the archive.
+- **T3:** update it after the design doc is approved, so Design and Specs point at `docs/designs/<epic>.md`, and again after each child change is archived.
 - **T0:** skip it, unless the edit changed an env variable name, a command or a resource.
 
-## How to dispatch
-Use the `bridge-cartographer` agent with: mode (`create` | `update`), repo root, diff range for updates (`<base>..HEAD`), and any facts the user gave in chat, such as where something is deployed. It returns a ≤5-line summary. Do not paste the doc back into the main session.
+## How to write it
+1. **Gather cheaply.** Create: `git ls-files | head -400` for structure; manifests (package.json, pyproject.toml, go.mod, Makefile, Dockerfile, CI workflows, deploy configs such as vercel.json, wrangler.toml, fly.toml) for commands and resources; entry points' top-level exports only; `openspec list --specs` and `docs/designs/`; `bridge env-keys` for env names, then grep where each is used. Do not read every file.
+2. **Update:** `git diff --stat <base>..HEAD` plus what you already know from the change. Edit only the affected sections and refresh "Last updated". Do not re-read the whole repo.
+3. Tables and short bullets; under ~400 lines. Commit it with the change (at Archive for T2).
+4. Ask the user only for facts no file holds (for example "Where is the frontend deployed?"); otherwise mark `(unverified)`.

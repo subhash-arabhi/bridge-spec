@@ -39,6 +39,6 @@ Read `../vendor/superpowers/writing-plans.md`. `tasks.md` holds **vertical slice
 
 ## 6. Archive and finish
 1. `openspec archive <id> -y`: the deltas merge into `openspec/specs/`.
-2. `bridge-cartographer` (`update`, range `<base>..HEAD`). Commit ARCHITECTURE.md together with the archive.
+2. Update ARCHITECTURE.md yourself from `<base>..HEAD` (`architecture-doc.md`). Commit ARCHITECTURE.md together with the archive.
 3. Finish the branch (`../vendor/superpowers/worktree-and-finish.md`, Finish section).
 4. Report to the user in ≤ 8 lines: requirements added or changed, tests added, commits, rulings, anything deferred.

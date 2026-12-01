@@ -10,7 +10,7 @@ inside the OpenSpec change, so there is exactly one place to look.
 | Delta specs (behavior, acceptance) | `openspec/changes/<id>/specs/<capability>/spec.md` | Open phase | `## ADDED/MODIFIED/REMOVED/RENAMED Requirements`; each `### Requirement:` has SHALL/MUST + ≥1 `#### Scenario:` with `- **WHEN**` / `- **THEN**` |
 | Technical design (only when needed) | `openspec/changes/<id>/design.md`, else `## Approach` in proposal.md | Clarify step | ≤ ~80 lines; `design=auto` decides |
 | Implementation plan + completion record | `openspec/changes/<id>/tasks.md` | Plan phase; ticked only by the controller | Replaces Superpowers `docs/superpowers/plans/*` |
-| Repo context for fresh agents | `ARCHITECTURE.md` (repo root) | `bridge-cartographer` | Structure, design, run commands, published resources, env variable **names**; see `architecture-doc.md` |
+| Repo context for fresh agents | `ARCHITECTURE.md` (repo root) | controller (main session) | Structure, design, run commands, published resources, env variable **names**; see `architecture-doc.md` |
 | Epic design doc (T3) | `docs/designs/<epic>.md` | Elephant | Living architecture doc, linked from each child proposal |
 | Bridge state (per change) | `.bridge/changes/<id>/state.json` | `bridge state` | gitignored; resume point after compaction |
 | Task brief | `.bridge/changes/<id>/briefs/task-<n>.md` | `bridge brief` | What the implementer reads |

@@ -411,7 +411,7 @@ export function guard(phase, id) {
       const r = tryRun('sh', ['-c', cmd], { cwd: repoRoot(), maxBuffer: 64 * 1024 * 1024 });
       if (r.status !== 0) fails.push(`tests failed (${cmd}):\n${(r.stdout + r.stderr).trim().split('\n').slice(-40).join('\n')}`);
     }
-    if (!findArchDoc(repoRoot())) warns.push('ARCHITECTURE.md missing: dispatch bridge-cartographer (create) at archive');
+    if (!findArchDoc(repoRoot())) warns.push('ARCHITECTURE.md missing: create it at archive (reference/architecture-doc.md)');
   } else return { ok: false, fails: [`unknown phase ${phase} (open|plan|verify)`], warns };
   return { ok: fails.length === 0, fails, warns };
 }

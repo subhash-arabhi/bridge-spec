@@ -60,7 +60,9 @@ When a question is answered, remove it and record a decision.
 ## 3. Draft the design doc
 
 Write `docs/designs/<epic>.md` section by section; after each, report its key decisions
-without pasting the doc into chat. Sections:
+without pasting the doc into chat. When the doc is saved, register it (link, date, author,
+components, description) in `docs/designs/SITEMAP.md` if that exists, else in
+`docs/designs/README.md` if that exists. Sections:
 
 1. **Header**: title, author, status (Draft | In Review | Approved), date.
 2. **Problem**: who is affected, the pain, why now.

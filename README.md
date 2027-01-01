@@ -22,7 +22,7 @@ One global skill for **Claude Code and Cursor** that applies engineering discipl
 
 ## Install / update
 ```bash
-npm i -g --prefix ~/.local @fission-ai/openspec@2.0.0   # version: see upstream.lock.json
+npm i -g --prefix ~/.local @fission-ai/openspec@2.5.0   # version: see upstream.lock.json
 node skills/bridge/bin/bridge.mjs install                # links skill + CLI, writes agents, adds rubric to ~/.claude/CLAUDE.md
 bridge doctor
 ```

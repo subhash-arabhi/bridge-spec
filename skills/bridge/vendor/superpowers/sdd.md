@@ -10,7 +10,7 @@ Hand everything over as files. Whatever you paste into a dispatch, or a subagent
 
 ## Setup and preflight
 
-1. Confirm the workspace (see worktree-and-finish.md). Never implement on main/master without the human's consent.
+1. Confirm the workspace (see worktree-and-finish.md). Run `git branch --show-current`; on main/master create a branch (or worktree) first and commit there, without asking. Only an explicit "work on main" allows main; "execute the plan" or "go ahead" does not. Name the branch in your final message.
 2. Check `bridge state <id>`. If it shows progress, go to Resume.
 3. Record BASE: `git rev-parse HEAD`, then `bridge state <id> --set base=<sha>`.
 4. Read tasks.md once. Briefs quote the matching requirements, so read proposal, design and specs only for the preflight below. The delta specs are the binding authority.
@@ -80,7 +80,7 @@ Only after approval: tick `- [x] <n>` in tasks.md, `bridge state <id> --set task
 
 1. `bridge guard verify <id>`. Fix what it reports via a fix dispatch, not by hand.
 2. `bridge review-pkg <id> <base> HEAD --final` (base from state). This drops tests and lockfiles, which per-task reviews already covered; their names stay in the file list.
-3. Run `bridge scenarios <id>`. Dispatch `bridge-final-reviewer` with: diff path, the scenario checklist path, change dir path, the per-task review verdict paths (so it does not redo them), and output path `.bridge/changes/<id>/reviews/final.md`. Point it at the `minor.*` and `ruling.*` entries in state.json. Model: the agent default (strong) when the final package has more than ~600 `changed_lines` or any task was solo for risk. Otherwise pass model override `sonnet` (Claude Code) or the profile's reviewer model (Cursor).
+3. Run `bridge scenarios <id>`. Tell the final reviewer to treat the `minor.*` list as exhaustive and to report each one with its cost if wrong. Dispatch `bridge-final-reviewer` with: diff path, the scenario checklist path, change dir path, the per-task review verdict paths (so it does not redo them), and output path `.bridge/changes/<id>/reviews/final.md`. Point it at the `minor.*` and `ruling.*` entries in state.json. Model: the agent default (strong) when the final package has more than ~600 `changed_lines` or any task was solo for risk. Otherwise pass model override `sonnet` (Claude Code) or the profile's reviewer model (Cursor).
 4. Findings: dispatch ONE `bridge-implementer` with the complete findings list (not one per finding), then one scoped re-review of the fix range.
 5. **Verify→Build loop:** guard plus final review plus fix wave counts as one iteration. Maximum 3; then stop and ask the human.
 6. Report every ruling you made, in order, with its cost if wrong, under "Rulings I made". Then proceed to finish.
@@ -93,6 +93,7 @@ After compaction, trust files, not memory. Read only `.bridge/changes/<id>/state
 - Has `task.<n>.round`: mid-loop; resume at the next round.
 - Has `task.<n>.base` but no round: implementer may have committed; check `git log <task.<n>.base>..HEAD` and the report file, then review or re-dispatch.
 - Otherwise start at the first unticked task.
+- Completed tasks can be recovered from `git log`; rulings and minors live only in state.json, so never clear it.
 
 ## Red flags
 

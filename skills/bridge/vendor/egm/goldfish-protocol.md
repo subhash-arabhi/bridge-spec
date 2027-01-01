@@ -35,6 +35,8 @@ page as a local file and pass that path.
 If a goldfish returns its report as text (read-only host), save it verbatim to its
 output path.
 
+**Input preflight (before round 1 and after any input changes):** confirm the count and type of each input (design doc, context files, attachments such as diagrams or data files) and that you can read each. If a required input is missing or unreadable, stop with an actionable error before dispatching anyone. Record the result (counts, status) in `elephant.md`.
+
 ## Round structure
 
 Round `r` (start at 1):

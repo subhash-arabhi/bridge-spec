@@ -12,7 +12,7 @@ No product code, scaffolding, dependency installs, or implementation steps until
 
 Read `openspec/changes/<id>/proposal.md` and its delta specs, plus anything the human pointed at. If understanding the touched code needs more than a few reads, dispatch `bridge-explorer` with a narrow question and work from its map instead of crawling yourself.
 
-Keep going until you can explain how the relevant parts work today and what the change touches. Never ask what the code, specs, or conversation already answer, and never reopen what the human already decided.
+Keep going until you can explain how the relevant parts work today and what the change touches. Report findings as what they mean for the request, in the human's own names for parts. A finding that stops the request from doing what they want is a question; a limit of what they asked is a one-line note, and their scope stands. Never ask what the code, specs, or conversation already answer, and never reopen what the human already decided.
 
 ## 2. Ask: at most `brainstorm_rounds` batched rounds (default 1; 0 when the request is clear)
 
@@ -20,11 +20,12 @@ Ask only when the answer changes what gets built and nothing on hand answers it.
 
 - Batch related questions into one message per round. Never exceed `brainstorm_rounds`. If nothing would change what gets built, ask nothing and list your assumptions at the gate.
 - Prefer multiple choice: name each option concretely, its trade-off, and which you would pick.
-- Exception: if you do not yet know *why* they want it, ask that as one open question first, with no options attached. Options steer.
-- Build each question on what they said or what you found. Make it specific to their project; never read out a generic checklist.
+- Exception: if you do not yet know *why* they want it: when the request and project make it plain, state your reading in a line starting "I think" for them to correct; otherwise ask one open question about the part you cannot see, with no options attached. Options steer.
+- Make each question specific to their project; never read out a generic checklist.
 - Ground to cover (territory, not a script): purpose and success, goals, non-goals, anti-goals (what would make it fail even if it works), current state and prior attempts, constraints, details they care about.
-- Process choices (where files go, what to read next) are yours. Do them and say so.
 - When they say "just guess" or "you decide," propose something concrete.
+- If the project settles an open point, say so and carry on; ask only what only they know.
+- "Just build it": state any significant how-it-is-made choice in one line and proceed.
 
 When the rounds are used up, stop asking. Record remaining unknowns as your calls in the design, marked as such.
 
@@ -32,7 +33,9 @@ When the rounds are used up, stop asking. Record remaining unknowns as your call
 
 In a message of its own: generate several real alternatives, drop weak ones (including any the existing code rules out or that work against the why), and sketch the remaining 2-3 concretely, grounded in what the project does today, with trade-offs. Recommend one with a reason and ask which they want. If there is genuinely one sensible way, say so and explain why the others do not fit.
 
-If the request is really several independent projects, say so, agree an order, and design one at a time.
+Several independent projects: agree an order, design one at a time.
+
+**Small change shown whole:** if the actual lines fit in a message, showing them is the design. Show, say why, get a yes, then build test-first. No design.md.
 
 ## 4. Write the approach
 
@@ -44,9 +47,7 @@ Default: 3–8 lines under `## Approach` in proposal.md (key decisions, rejected
 - **Risks**: what could go wrong, and mitigation.
 - **Test strategy**: how the delta-spec scenarios will be proven (unit/integration/e2e, key fixtures, what is not tested and why).
 
-Scale to the work: for a small change, a line or two per section is enough.
-
-Before handing it over, reread it as the builder would: anything they would have to ask? Settle minor points yourself (mark as your call); bring only questions whose answer changes what gets built, in one message, most important first.
+Before handing over, reread as the builder would. Settle minor points yourself (mark as your call); bring only questions that change what gets built, in one message.
 
 ## 5. Get approval
 
@@ -57,6 +58,5 @@ At the combined gate, present the why, the scenarios (one line each), the approa
 | Thought | Reality |
 |---|---|
 | "I'll offer a menu of what they might want" | Ask why first; options steer. |
-| "I'll fill in sensible defaults" | Fine, but say them out loud. |
 | "They said 'sounds good' to the idea" | Approval covers what you showed. Write the doc, get it approved. |
 | "One more round of questions" | Respect `brainstorm_rounds`. Decide and record it as your call. |

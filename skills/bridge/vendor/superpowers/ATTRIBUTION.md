@@ -3,8 +3,8 @@
 Derived from Superpowers by Jesse Vincent (MIT; see LICENSE).
 
 - Source: https://github.com/obra/superpowers
-- Version: v7.0.2
-- Commit: 22f0b463e7a5e579904dd6211a520321035526f7
+- Version: v7.1.0
+- Commit: 522986dabe61efd8bee711a6ffe30df679cf6195
 
 | File | Derived from |
 |---|---|

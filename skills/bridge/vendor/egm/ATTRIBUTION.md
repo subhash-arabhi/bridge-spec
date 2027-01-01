@@ -3,8 +3,8 @@
 The files in this directory are derived from the Elephant-Goldfish Model (EGM).
 
 - Source repository: https://github.com/google/elephant-goldfish-model
-- Version: v0.1.1
-- Commit: 0997679a1cc3cfe09206160a85f9379f47101053
+- Version: v0.2.0
+- Commit: 74cb79cc3eaf0a0061aaeede6444529af1acfde0
 - License: Apache License 2.0 (copied verbatim in `LICENSE`)
 - NOTICE: the upstream repository contains no NOTICE file at this commit.
 
